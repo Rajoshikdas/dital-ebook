@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useActionState, useTransition } from 'react';
+import { useEffect, useRef, useState, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getBookSuggestions } from '../actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,13 +9,14 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { UploadCloud, Loader2, CheckCircle, AlertCircle, FileText } from 'lucide-react';
+import { UploadCloud, Loader2, CheckCircle, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 const initialState = {
   success: false,
   message: '',
+  suggestions: undefined,
 };
 
 function SubmitButton() {
@@ -36,7 +37,6 @@ function SubmitButton() {
 
 export function UploadForm() {
   const [state, formAction] = useActionState(getBookSuggestions, initialState);
-  const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -49,17 +49,14 @@ export function UploadForm() {
         variant: state.success ? 'default' : 'destructive',
       });
     }
-  }, [state, toast]);
+  }, [state.message, state.success, toast]);
 
   const handleFileChange = (file: File | null) => {
     if (file) {
       setFileName(file.name);
-      // Automatically trigger the form action
       if (fileInputRef.current?.form) {
         const formData = new FormData(fileInputRef.current.form);
-        startTransition(() => {
-          formAction(formData);
-        });
+        formAction(formData);
       }
     }
   };
@@ -71,7 +68,7 @@ export function UploadForm() {
         <CardDescription>Upload a book and our AI will suggest tags and categories for you.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-6">
+        <form action={formAction} className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="file">Upload PDF</Label>
             <div
