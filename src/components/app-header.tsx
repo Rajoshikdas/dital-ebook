@@ -21,9 +21,28 @@ export function AppHeader() {
   const pathname = usePathname();
   const isAuthPage = pathname === '/login' || pathname === '/signup';
   const isLoggedIn = false; // Replace with actual auth state
+  const isHomePage = pathname === '/';
 
   if (isAuthPage) {
     return null;
+  }
+  
+  if (isHomePage) {
+     return (
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6 justify-end">
+         <div className="flex items-center gap-2">
+            <Button variant="outline" asChild>
+              <Link href="/login">Login</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/signup">Sign Up</Link>
+            </Button>
+            <Button asChild>
+                <Link href="/upload">Upload PDF</Link>
+            </Button>
+          </div>
+        </header>
+     )
   }
 
   return (

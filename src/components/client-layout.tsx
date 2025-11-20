@@ -9,6 +9,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthPage = pathname === '/login' || pathname === '/signup';
   const isReaderPage = pathname.startsWith('/read/');
+  const isHomePage = pathname === '/';
 
   if (isReaderPage) {
     return <>{children}</>;
@@ -20,6 +21,17 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         {children}
       </div>
     );
+  }
+  
+  if (isHomePage) {
+    return (
+        <div className="flex flex-1 flex-col h-svh">
+            <AppHeader />
+            <main className="flex-1 overflow-y-auto">
+              {children}
+            </main>
+        </div>
+    )
   }
 
   return (
