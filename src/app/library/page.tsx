@@ -22,12 +22,12 @@ export default function LibraryPage() {
       </div>
 
       <section>
-        <h2 className="text-2xl font-headline font-semibold mb-4">Recently Read</h2>
+        <h2 className="text-2xl font-headline font-semibold mb-4">In Progress</h2>
         {recentlyRead.length > 0 ? (
           <Carousel opts={{ align: 'start', dragFree: true }}>
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-6">
               {recentlyRead.map((book) => (
-                <CarouselItem key={book.id} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
+                <CarouselItem key={book.id} className="pl-6 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
                   <BookCard book={book} />
                 </CarouselItem>
               ))}
@@ -36,17 +36,19 @@ export default function LibraryPage() {
             <CarouselNext className="hidden lg:flex" />
           </Carousel>
         ) : (
-          <p className="text-muted-foreground">You haven't started reading any books yet.</p>
+          <div className="flex items-center justify-center py-16 border-2 border-dashed rounded-lg text-center">
+            <p className="text-muted-foreground">You haven't started reading any books yet.</p>
+          </div>
         )}
       </section>
 
       <section>
-        <h2 className="text-2xl font-headline font-semibold mb-4">Completed Books</h2>
+        <h2 className="text-2xl font-headline font-semibold mb-4">Completed</h2>
          {completed.length > 0 ? (
           <Carousel opts={{ align: 'start', dragFree: true }}>
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-6">
               {completed.map((book) => (
-                <CarouselItem key={book.id} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
+                <CarouselItem key={book.id} className="pl-6 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
                   <BookCard book={book} />
                 </CarouselItem>
               ))}
@@ -55,7 +57,9 @@ export default function LibraryPage() {
             <CarouselNext className="hidden lg:flex" />
           </Carousel>
         ) : (
-          <p className="text-muted-foreground">No completed books yet. Finish one to see it here!</p>
+           <div className="flex items-center justify-center py-16 border-2 border-dashed rounded-lg text-center">
+            <p className="text-muted-foreground">No completed books yet. Finish one to see it here!</p>
+          </div>
         )}
       </section>
     </div>

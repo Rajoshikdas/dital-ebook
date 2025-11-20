@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Book } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardFooter, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 type BookCardProps = {
   book: Book;
@@ -13,9 +13,9 @@ export function BookCard({ book }: BookCardProps) {
 
   return (
     <Link href={`/book/${book.id}`} className="group block">
-      <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-2">
+      <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg hover:-translate-y-1">
         <CardContent className="p-0">
-          <div className="aspect-[2/3] relative w-full">
+          <div className="aspect-[3/4] relative w-full">
             {image && (
               <Image
                 src={image.imageUrl}
@@ -27,12 +27,13 @@ export function BookCard({ book }: BookCardProps) {
             )}
           </div>
         </CardContent>
-        <CardFooter className="pt-4">
-          <CardTitle className="font-headline text-lg leading-tight group-hover:text-primary">
-            {book.title}
-          </CardTitle>
-        </CardFooter>
       </Card>
+      <div className="pt-3">
+        <h3 className="font-headline text-base leading-tight group-hover:text-primary truncate">
+          {book.title}
+        </h3>
+        <p className="text-sm text-muted-foreground truncate">{book.author}</p>
+      </div>
     </Link>
   );
 }

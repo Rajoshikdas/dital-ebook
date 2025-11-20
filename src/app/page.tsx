@@ -55,15 +55,15 @@ export default function LibraryHome() {
   }, [query, category, sort]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white p-6 md:p-10 dark:from-slate-900 dark:to-background">
+    <div className="min-h-screen bg-background p-6 md:p-10">
       <header className="max-w-7xl mx-auto mb-8">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">
-              My Aesthetic Library
+            <h1 className="text-3xl md:text-4xl font-headline font-bold leading-tight">
+              My Library
             </h1>
-            <p className="text-sm text-slate-500 mt-1 dark:text-slate-400">
-              Browse, upload and read PDFs with a calm, library-like experience.
+            <p className="text-sm text-muted-foreground mt-1">
+              Browse, upload and read books with a calm, library-like experience.
             </p>
           </div>
         </div>
@@ -71,32 +71,33 @@ export default function LibraryHome() {
         {/* Search + Filters */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
           <div className="md:col-span-2 flex items-center gap-3">
-            <div className="flex items-center bg-white dark:bg-card rounded-2xl shadow-sm p-2 w-full">
-              <Search className="w-5 h-5 text-slate-400" />
+            <div className="flex items-center bg-card border rounded-lg shadow-sm p-2 w-full">
+              <Search className="w-5 h-5 text-muted-foreground ml-2" />
               <Input
                 placeholder="Search by title, author or keyword"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="border-0 focus:ring-0 ml-3 bg-transparent"
               />
-              <button
-                onClick={() => setQuery('')}
-                className="ml-auto text-sm text-slate-400 hover:text-slate-600 px-3"
-              >
-                Clear
-              </button>
+              {query && (
+                <button
+                  onClick={() => setQuery('')}
+                  className="ml-auto text-sm text-muted-foreground hover:text-foreground px-3"
+                >
+                  Clear
+                </button>
+              )}
             </div>
           </div>
 
           <div className="flex items-center gap-3 justify-end">
             <div className="hidden sm:flex items-center gap-2">
-              <span className="text-sm text-slate-500 dark:text-slate-400">Category</span>
               <Select
                 onValueChange={(v) => setCategory(v)}
                 defaultValue={category}
               >
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="All" />
+                  <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
                   {categories.map((c) => (
@@ -108,14 +109,14 @@ export default function LibraryHome() {
               </Select>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 p-1 bg-muted rounded-lg">
               <button
                 onClick={() => setView('grid')}
                 aria-label="grid view"
-                className={`p-2 rounded-lg ${
+                className={`p-2 rounded-md ${
                   view === 'grid'
-                    ? 'bg-slate-100 dark:bg-slate-800'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-background shadow-sm'
+                    : 'text-muted-foreground hover:bg-background/50'
                 }`}
               >
                 <Grid className="w-5 h-5" />
@@ -123,10 +124,10 @@ export default function LibraryHome() {
               <button
                 onClick={() => setView('list')}
                 aria-label="list view"
-                className={`p-2 rounded-lg ${
+                className={`p-2 rounded-md ${
                   view === 'list'
-                    ? 'bg-slate-100 dark:bg-slate-800'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-background shadow-sm'
+                    : 'text-muted-foreground hover:bg-background/50'
                 }`}
               >
                 <List className="w-5 h-5" />
@@ -138,49 +139,41 @@ export default function LibraryHome() {
 
       <main className="max-w-7xl mx-auto">
         {/* Featured row */}
-        <section className="mb-8">
-          <h2 className="text-xl font-semibold mb-3">Featured</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <section className="mb-12">
+          <h2 className="text-xl font-headline font-semibold mb-4">Featured</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SAMPLE_BOOKS.slice(0, 4).map((b) => {
               const image = PlaceHolderImages.find(p => p.id === b.coverUrlId);
               return (
               <motion.div
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -5 }}
                 key={b.id}
-                className="rounded-2xl overflow-hidden shadow-md bg-white dark:bg-card"
+                className="group"
               >
                 <Link href={`/book/${b.id}`} className="block">
-                <div className="relative h-48 w-full">
-                  {image && (
-                    <Image
-                      src={image.imageUrl}
-                      alt={b.title}
-                      fill
-                      className="object-cover"
-                    />
-                  )}
-                  <div className="absolute bottom-3 left-3 bg-white/80 dark:bg-black/70 backdrop-blur-md rounded-full px-3 py-1 text-sm font-medium">
-                    {b.category}
-                  </div>
-                </div>
+                  <Card className="rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+                    <CardContent className="p-0">
+                      <div className="relative aspect-[3/4] w-full">
+                        {image && (
+                          <Image
+                            src={image.imageUrl}
+                            alt={b.title}
+                            fill
+                            className="object-cover"
+                          />
+                        )}
+                        <div className="absolute top-2 right-2 bg-background/80 dark:bg-black/70 backdrop-blur-md rounded-full p-2">
+                          <Bookmark className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        </div>
+                      </div>
+                       <div className="p-4">
+                        <p className="text-xs text-muted-foreground">{b.category}</p>
+                        <h3 className="font-semibold text-base mt-1 truncate">{b.title}</h3>
+                        <p className="text-sm text-muted-foreground">by {b.author}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </Link>
-
-                <div className="p-4">
-                  <h3 className="font-semibold text-lg">{b.title}</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">by {b.author}</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <Button size="sm" asChild>
-                      <Link href={`/read/${b.id}`}>Read</Link>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="flex items-center gap-2"
-                    >
-                      <Bookmark className="w-4 h-4" /> Save
-                    </Button>
-                  </div>
-                </div>
               </motion.div>
             )})}
           </div>
@@ -189,9 +182,9 @@ export default function LibraryHome() {
         {/* Library Grid / List */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold">Your Library</h2>
+            <h2 className="text-xl font-headline font-semibold">Your Library</h2>
             <div className="flex items-center gap-3">
-              <span className="text-sm text-slate-500 dark:text-slate-400">Sort</span>
+              <span className="text-sm text-muted-foreground">Sort by</span>
               <Select onValueChange={(v) => setSort(v)} defaultValue={sort}>
                 <SelectTrigger className="w-36">
                   <SelectValue placeholder="Recent" />
@@ -206,51 +199,47 @@ export default function LibraryHome() {
           </div>
 
           {view === 'grid' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
               {results.map((b) => {
                 const image = PlaceHolderImages.find(p => p.id === b.coverUrlId);
                 return (
-                <Link href={`/book/${b.id}`} key={b.id}>
-                  <Card className="rounded-2xl overflow-hidden">
-                    <CardContent className="p-2">
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="rounded-lg overflow-hidden bg-white dark:bg-card"
-                      >
-                        <div className="relative h-40 w-full">
-                          {image && <Image
-                            src={image.imageUrl}
-                            alt={b.title}
-                            fill
-                            className="object-cover"
-                          />}
-                        </div>
-                        <div className="p-3">
-                          <h3 className="text-sm font-semibold truncate">
-                            {b.title}
-                          </h3>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                            {b.author}
-                          </p>
-
-                          <div className="mt-3">
-                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-                              <div
-                                style={{
-                                  width: `${Math.round(b.progress * 100)}%`,
-                                }}
-                                className="h-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500"
-                              />
-                            </div>
-                            <div className="mt-1 text-xs text-slate-400">
-                              {b.progress}% read
-                            </div>
+                 <Link href={`/book/${b.id}`} key={b.id} className="group">
+                  <motion.div whileHover={{ y: -5 }}>
+                      <Card className="rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+                        <CardContent className="p-0">
+                          <div className="relative aspect-[3/4] w-full">
+                            {image && <Image
+                              src={image.imageUrl}
+                              alt={b.title}
+                              fill
+                              className="object-cover"
+                            />}
                           </div>
-                        </div>
-                      </motion.div>
-                    </CardContent>
-                  </Card>
-                </Link>
+                        </CardContent>
+                      </Card>
+                      <div className="pt-3">
+                        <h3 className="text-sm font-semibold truncate group-hover:text-primary">
+                          {b.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground truncate">
+                          {b.author}
+                        </p>
+
+                        {b.progress > 0 && (
+                          <div className="mt-2">
+                              <div className="w-full bg-muted rounded-full h-1 overflow-hidden">
+                                <div
+                                  style={{
+                                    width: `${b.progress}%`,
+                                  }}
+                                  className="h-1 rounded-full bg-primary"
+                                />
+                              </div>
+                            </div>
+                        )}
+                      </div>
+                    </motion.div>
+                 </Link>
               )})}
             </div>
           ) : (
@@ -258,45 +247,50 @@ export default function LibraryHome() {
               {results.map((b) => {
                 const image = PlaceHolderImages.find(p => p.id === b.coverUrlId);
                 return (
-                <motion.div
-                  key={b.id}
-                  whileHover={{ x: 6 }}
-                  className="bg-white dark:bg-card rounded-2xl p-4 shadow-sm flex items-center gap-4"
-                >
-                  <div className="relative w-20 h-28 shrink-0">
-                    {image && <Image
-                      src={image.imageUrl}
-                      alt={b.title}
-                      fill
-                      className="object-cover rounded-md"
-                    />}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold">{b.title}</h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
-                      {b.author} • {b.category}
-                    </p>
-                    <div className="mt-3 w-48">
-                      <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-                        <div
-                          style={{
-                            width: `${Math.round(b.progress)}%`,
-                          }}
-                          className="h-2 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500"
-                        />
+                  <Link href={`/book/${b.id}`} key={b.id}>
+                    <motion.div
+                      whileHover={{ backgroundColor: 'var(--color-accent)' }}
+                      className="bg-card rounded-lg p-3 shadow-sm flex items-center gap-4 border"
+                    >
+                      <div className="relative w-16 h-24 shrink-0">
+                        {image && <Image
+                          src={image.imageUrl}
+                          alt={b.title}
+                          fill
+                          className="object-cover rounded-md"
+                        />}
                       </div>
-                    </div>
-                  </div>
+                      <div className="flex-1">
+                        <h3 className="text-base font-semibold">{b.title}</h3>
+                        <p className="text-sm text-muted-foreground">
+                          {b.author}
+                        </p>
+                        {b.progress > 0 && (
+                          <div className="mt-2 w-48">
+                            <div className="flex justify-between items-center mb-1">
+                              <span className="text-xs text-muted-foreground">{b.progress}% read</span>
+                            </div>
+                            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
+                              <div
+                                style={{
+                                  width: `${b.progress}%`,
+                                }}
+                                className="h-1.5 rounded-full bg-primary"
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
 
-                  <div className="flex flex-col items-end gap-2">
-                    <Button size="sm" asChild>
-                      <Link href={`/read/${b.id}`}>Continue</Link>
-                    </Button>
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={`/book/${b.id}`}>Details</Link>
-                    </Button>
-                  </div>
-                </motion.div>
+                      <div className="flex flex-col items-end gap-2">
+                        <Button size="sm" variant="outline" asChild>
+                          <Link href={`/read/${b.id}`}>
+                            {b.progress > 0 ? 'Continue' : 'Read'}
+                          </Link>
+                        </Button>
+                      </div>
+                    </motion.div>
+                  </Link>
               )})}
             </div>
           )}
@@ -304,7 +298,7 @@ export default function LibraryHome() {
 
         {/* Empty state when no results */}
         {results.length === 0 && (
-          <div className="mt-12 text-center text-slate-500 dark:text-slate-400">
+          <div className="mt-12 text-center text-muted-foreground">
             <p className="text-lg">No books found</p>
             <p className="mt-2">
               Try adjusting your search or upload a new PDF to add to your
@@ -319,7 +313,7 @@ export default function LibraryHome() {
         )}
       </main>
 
-      <footer className="max-w-7xl mx-auto mt-12 text-center text-sm text-slate-400">
+      <footer className="max-w-7xl mx-auto mt-12 text-center text-sm text-muted-foreground">
         © {currentDate} eBook Haven — built with care.
       </footer>
     </div>
