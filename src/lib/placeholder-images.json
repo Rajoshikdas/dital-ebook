@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "book-cover-1",
+      "description": "Abstract painting with swirling colors",
+      "imageUrl": "https://images.unsplash.com/photo-1533208087231-c3618eab623c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMHBhaW50aW5nfGVufDB8fHx8MTc2MzYwNzEyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract painting"
+    },
+    {
+      "id": "book-cover-2",
+      "description": "A quiet, misty forest scene",
+      "imageUrl": "https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtaXN0eSUyMGZvcmVzdHxlbnwwfHx8fDE3NjM1NjgyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "misty forest"
+    },
+    {
+      "id": "book-cover-3",
+      "description": "Minimalist geometric pattern in pastel colors",
+      "imageUrl": "https://images.unsplash.com/photo-1572756317709-fe9c15ced298?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnZW9tZXRyaWMlMjBwYXR0ZXJufGVufDB8fHx8MTc2MzUzODk1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "geometric pattern"
+    },
+    {
+      "id": "book-cover-4",
+      "description": "A dramatic black and white photograph of a cityscape",
+      "imageUrl": "https://images.unsplash.com/photo-1674738326708-f3802e531e7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5c2NhcGUlMjBwaG90b3xlbnwwfHx8fDE3NjM1ODgwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cityscape photo"
+    },
+    {
+      "id": "book-cover-5",
+      "description": "Vintage floral wallpaper design",
+      "imageUrl": "https://images.unsplash.com/photo-1579167728798-a1cf3d595960?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwZmxvcmFsfGVufDB8fHx8MTc2MzYxNzMwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage floral"
+    },
+    {
+      "id": "book-cover-6",
+      "description": "A close-up shot of a cat's face",
+      "imageUrl": "https://images.unsplash.com/photo-1536589961747-e239b2abbec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXQlMjBmYWNlfGVufDB8fHx8MTc2MzU3MDM3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat face"
+    },
+    {
+      "id": "book-cover-7",
+      "description": "A watercolor painting of a mountain range at sunrise",
+      "imageUrl": "https://images.unsplash.com/photo-1659608300525-a71e30dd2420?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW91bnRhaW4lMjBzdW5yaXNlfGVufDB8fHx8MTc2MzU5NDMxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain sunrise"
+    },
+    {
+      "id": "book-cover-8",
+      "description": "Sci-fi concept art of a futuristic city",
+      "imageUrl": "https://images.unsplash.com/photo-1535021131637-96f0c931f5d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjM1NDg1NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic city"
+    },
+    {
+      "id": "book-cover-9",
+      "description": "A detailed illustration of a mythical creature",
+      "imageUrl": "https://images.unsplash.com/photo-1761026379965-63f991b94c57?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxteXRoaWNhbCUyMGNyZWF0dXJlfGVufDB8fHx8MTc2MzUzNjM2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mythical creature"
+    },
+    {
+      "id": "book-cover-10",
+      "description": "An old, weathered book cover texture",
+      "imageUrl": "https://images.unsplash.com/photo-1631519952398-5b1d76b946e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib29rJTIwdGV4dHVyZXxlbnwwfHx8fDE3NjM2MTczMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book texture"
+    },
+    {
+      "id": "book-cover-11",
+      "description": "A photograph of a serene beach at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1647962431451-d0fdaf1cf21c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMHN1bnNldHxlbnwwfHx8fDE3NjM1MTkyNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach sunset"
+    },
+    {
+      "id": "book-cover-12",
+      "description": "A child's drawing of a house and sun",
+      "imageUrl": "https://images.unsplash.com/photo-1630004007975-3b60e1652cb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGlsZCUyMGRyYXdpbmd8ZW58MHx8fHwxNzYzNjA5NTYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "child drawing"
+    }
+  ]
 }
