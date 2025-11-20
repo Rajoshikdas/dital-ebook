@@ -18,10 +18,10 @@ type State = {
 
 export async function getBookSuggestions(
   prevState: State,
-  formData: FormData
+  formData: FormData | null
 ): Promise<State> {
   // This is the initial call from useActionState.
-  if (!formData.get('file')) {
+  if (!formData || !formData.get('file')) {
     return {
       success: false,
       message: '',
