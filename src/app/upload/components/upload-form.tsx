@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useActionState } from 'react';
+import { useEffect, useRef, useState, useActionState, useTransition } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getBookSuggestions } from '../actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -37,26 +37,30 @@ function SubmitButton() {
 
 export function UploadForm() {
   const [state, formAction] = useActionState(getBookSuggestions, initialState);
+  const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
 
   useEffect(() => {
-    if (state.message) {
-      toast({
-        title: state.success ? 'Success' : 'Error',
-        description: state.message,
-        variant: state.success ? 'default' : 'destructive',
-      });
-    }
-  }, [state.message, state.success, toast]);
+    // We only want to show toasts for the result of the action, not the initial state.
+    if (!state.success && !state.message) return;
+
+    toast({
+      title: state.success ? 'Success' : 'Error',
+      description: state.message,
+      variant: state.success ? 'default' : 'destructive',
+    });
+  }, [state, toast]);
 
   const handleFileChange = (file: File | null) => {
     if (file) {
       setFileName(file.name);
       if (fileInputRef.current?.form) {
         const formData = new FormData(fileInputRef.current.form);
-        formAction(formData);
+        startTransition(() => {
+          formAction(formData);
+        });
       }
     }
   };
@@ -68,7 +72,7 @@ export function UploadForm() {
         <CardDescription>Upload a book and our AI will suggest tags and categories for you.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={formAction} className="space-y-6">
+        <form className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="file">Upload PDF</Label>
             <div
@@ -79,23 +83,26 @@ export function UploadForm() {
               onClick={() => fileInputRef.current?.click()}
             >
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                {state.suggestions ? (
+                {isPending ? (
+                  <Loader2 className="w-12 h-12 text-muted-foreground mb-3 animate-spin" />
+                ) : state.suggestions ? (
                    <CheckCircle className="w-12 h-12 text-primary mb-3" />
                 ) : (
                   <UploadCloud className="w-12 h-12 text-muted-foreground mb-3" />
                 )}
 
-                {fileName ? (
+                {fileName && !isPending ? (
                   <div className='flex items-center gap-2'>
                     <FileText className='h-5 w-5 text-muted-foreground' />
                     <p className="font-semibold text-primary">{fileName}</p>
                   </div>
                 ) : (
                   <p className="mb-2 text-sm text-muted-foreground">
-                    <span className="font-semibold">Click to upload</span> or drag and drop
+                    <span className="font-semibold">{isPending ? 'Analyzing...' : 'Click to upload'}</span>
+                    {!isPending && ' or drag and drop'}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground">PDF files only</p>
+                {!isPending && <p className="text-xs text-muted-foreground">PDF files only</p>}
               </div>
               <Input
                 id="file"
@@ -105,6 +112,7 @@ export function UploadForm() {
                 className="hidden"
                 accept=".pdf"
                 onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
+                disabled={isPending}
               />
             </div>
           </div>

@@ -20,8 +20,8 @@ export async function getBookSuggestions(
   prevState: State,
   formData: FormData
 ): Promise<State> {
-  // Handle the initial state call from useActionState
-  if (!formData) {
+  // This is the initial call from useActionState.
+  if (!formData.get('file')) {
     return {
       success: false,
       message: '',
