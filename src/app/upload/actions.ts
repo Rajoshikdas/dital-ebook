@@ -20,6 +20,14 @@ export async function getBookSuggestions(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  // Handle the initial state call from useActionState
+  if (!formData) {
+    return {
+      success: false,
+      message: '',
+    };
+  }
+
   const validatedFields = formSchema.safeParse({
     file: formData.get('file'),
   });
