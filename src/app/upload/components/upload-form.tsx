@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useActionState } from 'react';
+import { useEffect, useRef, useState, useActionState, useTransition } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getBookSuggestions } from '../actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -36,6 +36,7 @@ function SubmitButton() {
 
 export function UploadForm() {
   const [state, formAction] = useActionState(getBookSuggestions, initialState);
+  const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -56,7 +57,9 @@ export function UploadForm() {
       // Automatically trigger the form action
       if (fileInputRef.current?.form) {
         const formData = new FormData(fileInputRef.current.form);
-        formAction(formData);
+        startTransition(() => {
+          formAction(formData);
+        });
       }
     }
   };
@@ -68,7 +71,7 @@ export function UploadForm() {
         <CardDescription>Upload a book and our AI will suggest tags and categories for you.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={formAction} className="space-y-6">
+        <form className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="file">Upload PDF</Label>
             <div
